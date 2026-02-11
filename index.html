@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de diamètre de cathéter</title>
+</head>
+<body>
+    <h1>Calculateur de diamètre de cathéter</h1>
+    <form id="calculator">
+        <label for="catheter-diameter">Diamètre du cathéter (en mm) :</label>
+        <input type="number" id="catheter-diameter" name="catheter-diameter" required>
+        <br>
+        <label for="vessel-diameter">Diamètre du vaisseau sanguin (en cm) :</label>
+        <input type="number" id="vessel-diameter" name="vessel-diameter" required>
+        <br><br>
+        <button type="submit">Calculer</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('calculator').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const catheterDiameter = parseFloat(document.getElementById('catheter-diameter').value);
+            const vesselDiameter = parseFloat(document.getElementById('vessel-diameter').value);
+            // Perform calculations here
+            const results = `Le diamètre du cathéter est ${catheterDiameter} mm et le diamètre du vaisseau sanguin est ${vesselDiameter} cm.`;
+            document.getElementById('result').innerText = results;
+        });
+    </script>
+</body>
+</html>
